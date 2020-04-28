@@ -3,7 +3,7 @@
 %global flatpak_version 0.99.1
 
 Name:           flatpak-builder
-Version:        1.0.1
+Version:        1.0.9
 Release:        2%{?dist}
 Summary:        Tool to build flatpaks from source
 
@@ -36,7 +36,7 @@ Requires:       ostree-libs%{?_isa} >= %{ostree_version}
 Requires:       /usr/bin/bzip2
 %if ! 0%{?rhel} > 7
 # No bzr in latest RHEL
-Requires:       /usr/bin/bzr
+Recommends:     /usr/bin/bzr
 %endif
 Requires:       /usr/bin/eu-strip
 Requires:       /usr/bin/git
@@ -78,6 +78,12 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Fri Nov 08 2019 David King <dking@redhat.com> - 1.0.9-2
+- Drop Requires on lzip (#1748290)
+
+* Fri Nov 08 2019 David King <dking@redhat.com> - 1.0.9-1
+- Rebase to 1.0.9 (#1748290)
+
 * Tue Oct 16 2018 Kalev Lember <klember@redhat.com> - 1.0.1-2
 - Change svn requires to recommends (#1639355)
 
