@@ -4,7 +4,7 @@
 
 Name:           flatpak-builder
 Version:        1.0.9
-Release:        2%{?dist}
+Release:        3%{?dist}
 Summary:        Tool to build flatpaks from source
 
 # src/builder-utils.c has portions derived from GPLv2+ code,
@@ -17,8 +17,8 @@ BuildRequires:  gettext
 BuildRequires:  docbook-dtds
 BuildRequires:  docbook-style-xsl
 BuildRequires:  flatpak >= %{flatpak_version}
+BuildRequires:  elfutils-devel
 BuildRequires:  libcap-devel
-BuildRequires:  libdwarf-devel
 BuildRequires:  pkgconfig(glib-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
 BuildRequires:  pkgconfig(json-glib-1.0)
@@ -59,8 +59,7 @@ See http://flatpak.org/ for more information.
 
 %build
 %configure \
-    --enable-docbook-docs \
-    --with-dwarf-header=%{_includedir}/libdwarf
+    --enable-docbook-docs
 
 %make_build V=1
 
@@ -78,6 +77,9 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Tue Feb 25 2020 David King <dking@redhat.com> - 1.0.9-3
+- Use elfutils instead of libdwarf (#1613030)
+
 * Fri Nov 08 2019 David King <dking@redhat.com> - 1.0.9-2
 - Drop Requires on lzip (#1748290)
 
