@@ -3,8 +3,8 @@
 %global flatpak_version 0.99.1
 
 Name:           flatpak-builder
-Version:        1.0.12
-Release:        5%{?dist}
+Version:        1.0.14
+Release:        1%{?dist}
 Summary:        Tool to build flatpaks from source
 
 # src/builder-utils.c has portions derived from GPLv2+ code,
@@ -81,6 +81,10 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Thu Sep 23 2021 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-1
+- Update to 1.0.14
+Resolves: #2006557
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.12-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
