@@ -1,9 +1,10 @@
+%global debugedit_version 5.0
 %global glib2_version 2.44
 %global ostree_version 2017.14
 %global flatpak_version 0.99.1
 
 Name:           flatpak-builder
-Version:        1.0.14
+Version:        1.2.2
 Release:        1%{?dist}
 Summary:        Tool to build flatpaks from source
 
@@ -13,12 +14,15 @@ License:        LGPLv2+ and GPLv2+
 URL:            http://flatpak.org/
 Source0:        https://github.com/flatpak/flatpak-builder/releases/download/%{version}/%{name}-%{version}.tar.xz
 
+# https://bugzilla.redhat.com/show_bug.cgi?id=1935509
+Patch0:         flatpak-builder-source-archive-source-file-Deprecate-MD5-and-SHA1-ha.patch
+
 BuildRequires:  gettext
+BuildRequires:  debugedit >= %{debugedit_version}
 BuildRequires:  docbook-dtds
 BuildRequires:  docbook-style-xsl
 BuildRequires:  flatpak >= %{flatpak_version}
 BuildRequires:  libcap-devel
-BuildRequires:  elfutils-devel
 BuildRequires:  make
 BuildRequires:  pkgconfig(glib-2.0) >= %{glib2_version}
 BuildRequires:  pkgconfig(gobject-introspection-1.0)
@@ -31,6 +35,7 @@ BuildRequires:  pkgconfig(yaml-0.1)
 BuildRequires:  /usr/bin/xmlto
 BuildRequires:  /usr/bin/xsltproc
 
+Requires:       debugedit >= %{debugedit_version}
 Requires:       flatpak%{?_isa} >= %{flatpak_version}
 Requires:       glib2%{?_isa} >= %{glib2_version}
 Requires:       ostree-libs%{?_isa} >= %{ostree_version}
@@ -44,6 +49,7 @@ Recommends:     /usr/bin/patch
 Recommends:     /usr/bin/strip
 Recommends:     /usr/bin/tar
 Recommends:     /usr/bin/unzip
+Recommends:     /usr/bin/zstd
 Recommends:     ccache
 
 # Uncommon enough that we don't want to pull them in by default
@@ -63,7 +69,9 @@ See http://flatpak.org/ for more information.
 
 %build
 %configure \
-    --enable-docbook-docs
+    --enable-docbook-docs \
+    --with-fuse=2 \
+    --with-system-debugedit
 
 %make_build V=1
 
@@ -81,6 +89,14 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Mon Feb 07 2022 Debarshi Ray <rishi@fedoraproject.org> - 1.2.2-1
+- Rebase to 1.2.2
+Resolves: #1999742
+
+* Wed Feb 02 2022 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-2
+- Deprecate MD5 and SHA1 hashes
+Resolves: #1935509
+
 * Thu Sep 23 2021 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-1
 - Update to 1.0.14
 Resolves: #2006557
@@ -88,7 +104,7 @@ Resolves: #2006557
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.12-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
-
+<
 * Thu Apr 15 2021 Mohan Boddu <mboddu@redhat.com> - 1.0.12-4
 - Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
 
