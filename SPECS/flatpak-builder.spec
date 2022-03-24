@@ -3,8 +3,8 @@
 %global flatpak_version 0.99.1
 
 Name:           flatpak-builder
-Version:        1.0.9
-Release:        3%{?dist}
+Version:        1.0.14
+Release:        1%{?dist}
 Summary:        Tool to build flatpaks from source
 
 # src/builder-utils.c has portions derived from GPLv2+ code,
@@ -77,6 +77,9 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Wed Mar 09 2022 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-1
+- Update to 1.0.14 (#2047312)
+
 * Tue Feb 25 2020 David King <dking@redhat.com> - 1.0.9-3
 - Use elfutils instead of libdwarf (#1613030)
 
