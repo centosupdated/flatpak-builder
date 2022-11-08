@@ -3,8 +3,8 @@
 %global flatpak_version 0.99.1
 
 Name:           flatpak-builder
-Version:        1.0.9
-Release:        3%{?dist}
+Version:        1.0.14
+Release:        2%{?dist}
 Summary:        Tool to build flatpaks from source
 
 # src/builder-utils.c has portions derived from GPLv2+ code,
@@ -12,6 +12,10 @@ Summary:        Tool to build flatpaks from source
 License:        LGPLv2+ and GPLv2+
 URL:            http://flatpak.org/
 Source0:        https://github.com/flatpak/flatpak-builder/releases/download/%{version}/%{name}-%{version}.tar.xz
+
+# https://github.com/flatpak/flatpak-builder/pull/464
+# https://bugzilla.redhat.com/show_bug.cgi?id=2042007
+Patch0:         flatpak-builder-CVE-2022-21682.patch
 
 BuildRequires:  gettext
 BuildRequires:  docbook-dtds
@@ -77,6 +81,12 @@ See http://flatpak.org/ for more information.
 
 
 %changelog
+* Fri Apr 01 2022 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-2
+- Fix CVE-2022-21682 (#2042007)
+
+* Wed Mar 09 2022 Debarshi Ray <rishi@fedoraproject.org> - 1.0.14-1
+- Update to 1.0.14 (#2047312)
+
 * Tue Feb 25 2020 David King <dking@redhat.com> - 1.0.9-3
 - Use elfutils instead of libdwarf (#1613030)
 
